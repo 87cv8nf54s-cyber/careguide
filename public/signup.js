@@ -184,8 +184,8 @@ ${t.length ? `<div class="side"><h3>Maak je profiel completer</h3><p>Dit kun je 
     nwbio: () => { const n = N(), p = ASK.filter(([k]) => n[k].trim()); if (!p.length) { toast('Maak eerst minstens één zin af'); return 1; } n.bio = [n.yrs ? `Ik werk ${n.yrs} jaar in de zorg.` : '', ...p.map(([k, l]) => `${l} ${n[k].trim().replace(/[.!]+$/, '')}.`)].filter(Boolean).join(' '); setTimeout(() => document.getElementById('nw-bio')?.focus()); },
     nwfree: () => { N().bio = 'Ik '; setTimeout(() => { const t = document.getElementById('nw-bio'); t?.focus(); t?.setSelectionRange(3, 3); }); }, nwredo: () => { N().bio = ''; }, nwnophoto: () => { N().photo = N().photo0 = ''; }, nwfoto: () => { const n = N(); n.photo = n.photo0; n.photo0 = ''; },
     nwavon: () => { const n = N(); if (n.photo) n.photo0 = n.photo; n.photo = ''; n.look = avaFrom(n); },
-    nwavt: t => { N().avt = t; }, nwavk: k => { N().avk = k; if (k === 'v') N().look.b = 0; }, nwrand: () => { N().look = avaRandom(N()); }, nwhuis: () => { const L = N().look; L.hs = ((L.hs || 0) + 1) % 7; },
-    nwava: v => { const [f, x] = v.split(':'), L = N().look; if (f === 'x') flip(L, 'x', x); else L[f] = /^\d+$/.test(x) ? +x : x; if (f === 'st' && ['doek', 'tulband'].includes(L.hd)) L.hd = ''; if (f === 'hd' && x === 'doek') L.b = 0; },
+    nwavt: t => { N().avt = t; }, nwrand: () => { N().look = avaRandom(N()); }, nwhuis: () => { const L = N().look; L.hs = ((L.hs || 0) + 1) % 7; },
+    nwava: v => { const [f, x] = v.split(':'), L = N().look; if (f === 'x') flip(L, 'x', x); else L[f] = /^\d+$/.test(x) ? +x : x; if (f === 'st' && ['doek', 'tulband'].includes(L.hd)) L.hd = ''; },
     nwdemo: () => { Object.assign(N(), structuredClone(DEMO)); toast('Voorbeeldgegevens ingevuld, loop de stappen door'); },
     nwnext: v => { const S = c.S(), n = S.nw, s = +v, e = wrongs(n, s); n.tried[s] = 1; if (Object.keys(e).length) return focusErr(e); if (s < 5) { n.max = Math.max(n.max, s + 1); go('aanmelden/' + (s + 1)); return; }
       const bad = [1, 2, 3, 4].find(k => Object.keys(wrongs(n, k)).length); if (bad) { n.tried[bad] = 1; go('aanmelden/' + bad); return; }
