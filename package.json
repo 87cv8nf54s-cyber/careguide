@@ -1,0 +1,14 @@
+{
+  "name": "careguide-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "scripts": {
+    "test": "node --test vog-controle/test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "proef": "node vog-controle/proef.ts"
+  },
+  "dependencies": { "pdfjs-dist": "^6.5.438" },
+  "devDependencies": { "@types/node": "^22.0.0", "typescript": "^7.1.2" }
+}
