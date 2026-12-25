@@ -275,3 +275,4 @@ summary::after{content:"";width:11px;height:11px;border:solid currentColor;borde
 .chips.on{margin-bottom:20px;align-items:center}.chips.on .chip{min-height:44px}.chips.on .chip:hover{box-shadow:inset 0 0 0 2px var(--ink)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.shw{display:none}
 @media(max-width:900px){.shw{display:block;position:sticky;bottom:80px}.shw .b{width:100%}}
+.nm{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.chip.prm{background:var(--plum);color:var(--sun);font-weight:700}:root .chip.prm .ic{fill:currentColor}.rf{margin-top:18px}

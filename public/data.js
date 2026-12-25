@@ -37,8 +37,8 @@ const WORKERS = [
 ];
 const CHECKS = ['Identiteit','Verklaring Omtrent het Gedrag','Diploma\u2019s en certificaten','Referentie gebeld'];
 // certificaten, 'anders' en toestemming om door organisaties gevonden te worden
-const EXTRA = { samira:['vig med gvp','',1], daan:['h2','',1], ilse:['vpk big vbh med','',1], me:['pb hp','',1], kofi:['vig med','',1], lotte:['','Pedagogisch medewerker',0], ravi:['pb','SKJ-registratie',1], marit:['vig gvp','',0], youssef:['vig med vbh','',1], femke:['vpk big vbh','Palliatieve zorg',1], anja:['','',0], curtis:['pb','BHV',1], elif:['vig med','',1], bram:['vpk big vbh med','Diabetesverpleegkundige',1], joost:['hp','',1], sanne:['hp med','',0] };
-for (const w of WORKERS) { const [c, o, f] = EXTRA[w.id]; w.certs = c.split(' ').filter(Boolean); w.other = o; w.open = f; }
+const EXTRA = { samira:['vig med gvp','',1], daan:['h2','',1], ilse:['vpk big vbh med','',1], me:['pb hp','',1], kofi:['vig med','',0], lotte:['','Pedagogisch medewerker',0], ravi:['pb','SKJ-registratie',1], marit:['vig gvp','',0], youssef:['vig med vbh','',1], femke:['vpk big vbh','Palliatieve zorg',1], anja:['','',0], curtis:['pb','BHV',1], elif:['vig med','',1], bram:['vpk big vbh med','Diabetesverpleegkundige',1], joost:['hp','',1], sanne:['hp med','',0] };
+for (const w of WORKERS) { const [c, o, f] = EXTRA[w.id]; w.certs = c.split(' ').filter(Boolean); w.other = o; w.open = f; w.prem = f || +(w.id === 'marit'); } // wie vindbaar is heeft Premium; Marit heeft Premium zonder toestemming
 
 // de rest van het profiel, zoals zorgverleners het bij de aanmelding invullen: gender, voor wie, precies, ervaring met, uren, werkvorm, reisafstand, handig om te weten, vervoer, verzekering en klachtenregeling
 const MORE = {
