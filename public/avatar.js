@@ -13,12 +13,12 @@ const AVA = {
   c:['Kleuren', null]
 };
 const HAARK = ['Zwart', 'Donkerbruin', 'Bruin', 'Blond', 'Grijs', 'Rood', 'Wit', 'Roze', 'Blauw'], KLEUR = ['Rood', 'Blauw', 'Crème', 'Paars', 'Oranje', 'Groen', 'Geel', 'Turquoise'], ACHTER = ['Roze', 'Geel', 'Oranje', 'Mint', 'Lichtblauw', 'Lila', 'Zand'];
-const avaNew = () => ({ s:1, h:1, st:'krul', b:0, g:0, mo:0, hd:'', a:6, x:[], m:'', c:1, bg:0, hs:0, u:1 });
+const avaNew = () => ({ s:1, h:1, st:'krul', b:0, g:0, mo:0, hd:'', a:6, x:[], m:'', c:1, bg:0, u:1 });
 // ook de oudere voorbeeldgezichten zijn zo te bewerken
 const avaFrom = n => !n.look ? avaNew() : n.look.u ? n.look : { ...avaNew(), ...n.look, ...(n.look.st === 'doek' ? { st:'lang', hd:'doek', a:n.look.c } : {}), u:1 };
 const avaRandom = n => { const pick = a => a[Math.floor(Math.random() * a.length)], maybe = (p, a, z) => Math.random() < p ? pick(a) : z;
   // de huidskleur blijft staan: die kies je zelf
-  return { ...avaNew(), s:n.look?.s ?? 1, st:pick(Object.keys(KAPSEL)), h:pick([0, 1, 2, 3, 4, 5, 7, 8]), b:maybe(.25, [1, 2, 3, 4], 0), g:maybe(.4, [1, 2, 3], 0), mo:pick([0, 1, 2, 3, 4]), hd:maybe(.3, ['pet', 'muts', 'band', 'bloem'], ''), x:maybe(.4, [['oor'], ['blos'], ['sproet']], []), m:pick(['koffie', 'bos', 'hond', 'kat', 'boek', 'hart', 'stetho']), a:pick([0, 3, 5, 6, 7]), c:pick([0, 1, 2, 3, 4, 5, 6, 7]), bg:pick([0, 1, 2, 3, 4, 5, 6]), hs:pick([0, 1, 2, 3, 4, 5, 6]) }; };
+  return { ...avaNew(), s:n.look?.s ?? 1, st:pick(Object.keys(KAPSEL)), h:pick([0, 1, 2, 3, 4, 5, 7, 8]), b:maybe(.25, [1, 2, 3, 4], 0), g:maybe(.4, [1, 2, 3], 0), mo:pick([0, 1, 2, 3, 4]), hd:maybe(.3, ['pet', 'muts', 'band', 'bloem'], ''), x:maybe(.4, [['oor'], ['blos'], ['sproet']], []), m:pick(['koffie', 'bos', 'hond', 'kat', 'boek', 'hart', 'stetho']), a:pick([0, 3, 5, 6, 7]), c:pick([0, 1, 2, 3, 4, 5, 6, 7]), bg:pick([0, 1, 2, 3, 4, 5, 6]) }; };
 function avaMaker(n) {
   const L = n.look, tabs = Object.keys(AVA), tab = tabs.includes(n.avt) ? n.avt : 's';
   const on = (f, v) => f === 'x' ? (L.x || []).includes(v) : String(L[f] ?? '') === String(v);
@@ -31,6 +31,6 @@ function avaMaker(n) {
   const body = tab === 's' ? tint : tab === 'c' ? dots('c', 'Kleding', CLO, KLEUR) + dots('bg', 'Achtergrond', BG, ACHTER)
     : tab === 'st' ? (['doek', 'tulband'].includes(L.hd) ? '<p class="mut sm">Kies je een kapsel, dan gaat je hoofddoek of tulband af.</p>' : '') + tiles('st', Object.keys(KAPSEL)) + dots('h', 'Haarkleur', HAIR, HAARK)
     : tiles(tab, (ORD[tab] || Object.keys(AVA[tab][1])).map(String)) + (tab === 'hd' && L.hd && L.hd !== 'bloem' ? dots('a', 'Kleur', CLO, KLEUR) : '') + (tab === 'b' && L.b ? dots('h', 'Haarkleur', HAIR, HAARK) : '');
-  return `<div class="avm"><div class="avh"><button type="button" data-a="nwhuis" data-v="" aria-label="Ander huis">${house(L.hs || 0, { look:L }, true)}</button><p class="sm mut">Tik op het huis om te verhuizen</p><button type="button" class="b s m" data-a="nwrand" data-v="">${ic('star')}Verras me</button></div>
+  return `<div class="avm"><div class="avh"><div class="avp" style="background:${BG[L.bg]}">${face(L, 0, 0, '100%')}</div><button type="button" class="b s m" data-a="nwrand" data-v="">${ic('star')}Verras me</button></div>
 <div class="stack"><div class="chips avn" role="group" aria-label="Onderdeel">${tabs.map(t => `<button type="button" class="pill sm" data-a="nwavt" data-v="${t}" aria-pressed="${t === tab}">${AVA[t][0]}</button>`).join('')}</div>${body}</div></div>`;
 }
