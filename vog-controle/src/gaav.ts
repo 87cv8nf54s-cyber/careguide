@@ -34,6 +34,7 @@ export function leesGaavCode(tekst: string): number | null {
   return null;
 }
 
+/** GAAV antwoordt soms pas na ruim een halve minuut. De limiet van de route (maxDuration) en van de pagina moeten hoger zijn. */
 export interface GaavOpties { fetch?: typeof fetch; url?: string; timeoutMs?: number }
 
 export async function vraagGaav(pdf: Uint8Array<ArrayBuffer>, o: GaavOpties = {}): Promise<{ echtheid: Echtheid; code: number | null }> {
@@ -41,7 +42,7 @@ export async function vraagGaav(pdf: Uint8Array<ArrayBuffer>, o: GaavOpties = {}
   // Vaste bestandsnaam: de eigen naam van het bestand kan persoonsgegevens bevatten.
   form.append('file', new Blob([pdf], { type: 'application/pdf' }), 'document.pdf');
   try {
-    const res = await (o.fetch ?? fetch)(o.url ?? GAAV_URL, { method: 'POST', body: form, signal: AbortSignal.timeout(o.timeoutMs ?? 15_000) });
+    const res = await (o.fetch ?? fetch)(o.url ?? GAAV_URL, { method: 'POST', body: form, signal: AbortSignal.timeout(o.timeoutMs ?? 50_000) });
     if (!res.ok) return { echtheid: 'storing', code: null };
     const code = leesGaavCode(await res.text());
     return { echtheid: echtheidVanCode(code), code };
