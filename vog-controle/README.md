@@ -39,7 +39,7 @@ De bronbestanden zijn TypeScript. Zet in Next.js `transpilePackages: ['vog-contr
 - De geboortedatum kan niet meer voor de uitgiftedatum worden aangezien.
 - Datums verschuiven niet meer een dag, en 31 januari plus een maand wordt 28 februari.
 - De tekst komt uit de pdf zelf. OCR is alleen een reserve (`leesOcr`).
-- De route controleert inlog, bestandstype en grootte (5 MB), en stopt na 15 seconden.
+- De route controleert inlog, bestandstype en grootte (5 MB), en wacht hoogstens 50 seconden op validatie.nl. Geef de route zelf 60 seconden (`maxDuration`).
 
 ## Getest met de echte dienst
 
