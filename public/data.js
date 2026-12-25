@@ -37,9 +37,20 @@ const WORKERS = [
 ];
 const CHECKS = ['Identiteit','Verklaring Omtrent het Gedrag','Diploma\u2019s en certificaten','Referentie gebeld'];
 // certificaten, 'anders' en toestemming om door organisaties gevonden te worden
-const EXTRA = { samira:['vig med gvp','',1], daan:['h2','',1], ilse:['vpk big vbh med','',1], me:['pb hp','',1], kofi:['vig med','',0], lotte:['','Pedagogisch medewerker',0], ravi:['pb','SKJ-registratie',1], marit:['vig gvp','',0], youssef:['vig med vbh','',1], femke:['vpk big vbh','Palliatieve zorg',1], anja:['','',0], curtis:['pb','BHV',1], elif:['vig med','',1], bram:['vpk big vbh med','Diabetesverpleegkundige',1], joost:['hp','',1], sanne:['hp med','',0] };
-for (const w of WORKERS) { const [c, o, f] = EXTRA[w.id]; w.certs = c.split(' ').filter(Boolean); w.other = o; w.open = f; w.prem = f || +(w.id === 'marit'); } // wie vindbaar is heeft Premium; Marit heeft Premium zonder toestemming
+const EXTRA = { samira:['vig med gvp','',1], daan:['h2','',1], ilse:['vpk big vbh med','',1], me:['pb hp','',0], kofi:['vig med','',1], lotte:['','Pedagogisch medewerker',1], ravi:['pb','SKJ-registratie',1], marit:['vig gvp','',0], youssef:['vig med vbh','',1], femke:['vpk big vbh','Palliatieve zorg',1], anja:['','',0], curtis:['pb','BHV',1], elif:['vig med','',1], bram:['vpk big vbh med','Diabetesverpleegkundige',1], joost:['hp','',1], sanne:['hp med','',0] };
+for (const w of WORKERS) { const [c, o, f] = EXTRA[w.id]; w.certs = c.split(' ').filter(Boolean); w.other = o; w.open = f; w.prem = +'samira ilse ravi marit youssef femke curtis elif bram'.split(' ').includes(w.id); }
 
+// aanbevelingen: sterren, tekst, van wie (leeg is anoniem), dagen geleden
+const RECS = {
+  samira:[[5,'Mijn moeder kijkt elke ochtend naar haar uit. Altijd op tijd en heel geduldig.','Karin',70],[5,'Rustig, vriendelijk en ze ziet wat er nodig is.','',130],[4,'Fijne hulp bij het ontbijt en de medicijnen.','Joke',210]],
+  ilse:[[5,'Heel deskundig met de wondzorg. Ze legt alles goed uit.','Bert',45],[5,'','',95],[5,'Belde zelf met de huisarts toen dat nodig was. Dat gaf rust.','Familie Smit',160],[4,'Duidelijke afspraken, prettig contact.','',240]],
+  youssef:[[5,'Mijn vader voelt zich op zijn gemak bij hem.','Samir',60]],
+  ravi:[[4,'Geeft onze zoon structuur en humor.','Marloes',110],[5,'','',190]],
+  daan:[[5,'Het huis is schoon en de soep is heerlijk.','Greet',50],[4,'Doet wat hij zegt.','',150]],
+  kofi:[[5,'Ook op zondag even vrolijk.','Familie Bakker',80]],
+  curtis:[[5,'Krijgt mijn broer weer in beweging.','Nadia',120]], femke:[[5,'Met veel aandacht voor ons allemaal.','',100],[5,'','Paul',170]],
+  me:[[5,'Noor nam mijn vader mee naar het park. Hij straalde.','Hendrik',90]]
+};
 // de rest van het profiel, zoals zorgverleners het bij de aanmelding invullen: gender, voor wie, precies, ervaring met, uren, werkvorm, reisafstand, handig om te weten, vervoer, verzekering en klachtenregeling
 const MORE = {
   samira:['v','Ouderen,Volwassenen','Douchen,Aankleden,Koken,Hulp bij het eten,Medicijnen aanreiken,Naar afspraken,Gezelschap','Dementie,Parkinson','16 tot 24 uur','zzp',20,'Ik rook niet,Katten zijn prima','auto,pas',1,1],
