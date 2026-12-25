@@ -55,3 +55,9 @@ const JOBS = [
   job('j10','o','Woongroep De Lindehof','Organisatie','Rotterdam','begel','Begeleider voor woongroep','Je begeleidt vijf jongvolwassenen bij wonen, koken en plannen.',26,null,[0,2,4,6],[1,2],20,'pb','BHV',0,'Loondienst',130,{s:2,h:0,st:'krul',c:3})
 ];
 JOBS.push({ ...job('n3','p','Ingrid','Voor mijn partner (74)','Utrecht','adl eten','Vaste hulp valt uit, wie kan inspringen?','Onze zorgverlener is ziek. We zoeken voor twee weken iemand voor de ochtend.',1,15,[0,1,2,3,4],[0],8,'h2','',43,'',2,{s:0,h:4,st:'krul',c:0}), spoed:1 });
+// oude opdrachten: een met een voorbije einddatum, een ingetrokken en een van een organisatie
+JOBS.push(
+  job('oud1','p','Karin','Voor mijn moeder (82)','Utrecht','eten begel','Twee weken hulp tijdens onze vakantie','Wij zijn twee weken weg. Wie eet er \u2019s middags mee en houdt een oogje in het zeil?',-52,-38,[0,1,2,3,4],[1],10,'','',41,'',1700,{s:0,h:4,st:'bob',c:3,g:1}),
+  { ...job('oud2','p','Karin','Voor mijn moeder (82)','Utrecht','huis','Hulp in huis op vrijdag','Stofzuigen, dweilen en het bed verschonen.',-10,null,[4],[0],3,'','',40,'',700,{s:0,h:4,st:'bob',c:3,g:1}), stop:'weg', stopUur:400 },
+  job('oud3','o','Wijkzorg Zonnebrink','Organisatie','Utrecht','adl','Avonddiensten in de herfst','Tijdelijke versterking voor ons team in Utrecht-Oost.',-90,-20,[0,1,2,3],[2],16,'vig','',0,'Loondienst',2500,{s:3,h:0,st:'lang',c:2})
+);
