@@ -17,3 +17,7 @@ Importeer deze repository en klik op Deploy. Alle instellingen staan in `vercel.
 Node 22.18 of nieuwer: `npm install`, dan `npm test` en `npm run typecheck`.
 
 Zet nooit een echte VOG in deze repository. Pdf's worden door `.gitignore` overgeslagen.
+
+## Bronnen
+
+De kaart van Nederland (`public/kaart.js`) is een vereenvoudigde versie van [@svg-maps/netherlands](https://www.npmjs.com/package/@svg-maps/netherlands), gebaseerd op [MapSVG](https://mapsvg.com/maps/netherlands), licentie [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

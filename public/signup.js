@@ -57,12 +57,6 @@ const pct = n => { const t = TODO(n); return Math.round(t.filter(x => x[1]).leng
 const whenW = (w, rng, en) => { if (!w.week?.length) return ''; const g = new Map; for (let d = 0; d < 7; d++) { const k = PARTS.map((_, p) => p).filter(p => w.week.includes(d + '-' + p)).join(); if (k) g.set(k, [...(g.get(k) || []), d]); } return [...g].map(([k, d]) => `${rng(d)} ${en(k.split(',').map(p => PARTS[p]))}`).join('; '); };
 const PRE = [['Doordeweeks overdag', d => d[0] < 5 && d[1] < 2], ['Avonden', d => d[1] === 2], ['Weekend', d => d[0] > 4 && d[1] < 3], ['Nachten', d => d[1] === 3]], CELLS = DAYS.flatMap((_, d) => PARTS.map((_, p) => [d, p])), preset = i => CELLS.filter(PRE[i][1]).map(c => c.join('-'));
 
-function areaMap(n, jobs) { const c = CITY[n.city] || CITY.Utrecht, R = Math.max(n.km, 12) * 1.3, z = 170 / R, used = [], xy = a => [(a[1] - c[1]) * 68.5 * z + 260, (c[0] - a[0]) * 111 * z + 170];
-  const dots = Object.entries(CITY).map(([k, a]) => [k, ...xy(a), Math.hypot((a[1] - c[1]) * 68.5, (a[0] - c[0]) * 111)]).filter(d => d[1] > 6 && d[1] < 514 && d[2] > 14 && d[2] < 330).sort((a, b) => a[3] - b[3]);
-  dots.forEach(([, x, y]) => used.push([x - 11, y - 11, x + 11, y + 11]));
-  return `<svg viewBox="0 0 520 340" class="amap" role="img" aria-label="Werkgebied van ${n.km} km rond ${n.city || 'Utrecht'}"><circle cx="260" cy="170" r="${n.km * z}" class="ar"/>${dots.map(([k, x, y, d]) => { const inn = d <= n.km, m = jobs.filter(j => j.city === k).length, W = k.length * 8.6 + 8, hit = B => B[0] < 2 || B[2] > 518 || used.some(u => B[0] < u[2] && B[2] > u[0] && B[1] < u[3] && B[3] > u[1]), at = [[x + 12, y], [x - W - 12, y], [x - W / 2, y - 22], [x - W / 2, y + 22]].find(([l, t]) => !hit([l, t - 10, l + W, t + 10])); if (at) used.push([at[0], at[1] - 10, at[0] + W, at[1] + 10]);
-    return `<g class="${inn ? 'in' : ''}"><circle cx="${x}" cy="${y}" r="${m ? 10 : 5}"/>${m ? `<text x="${x}" y="${y + 5}" class="n">${m}</text>` : ''}${at ? `<text x="${at[0] + 4}" y="${at[1] + 5}">${k}</text>` : ''}</g>`; }).join('')}</svg>`; }
-
 function signup(c) {
   const { esc, ic, btn, fld, inp, sel, chip, euro, en, cap, rng, certOpts, rule, go, toast, open } = c, N = () => c.S().nw;
   const stepNow = () => { const n = N(), h = +(location.hash.split('/')[1] || n.at || 1); return Math.min(Math.max(1, h || 1), n.edit ? 5 : n.max); };
